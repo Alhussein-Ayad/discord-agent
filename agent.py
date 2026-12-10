@@ -2,6 +2,8 @@
 
 - search_discord_docs(query): RAG over the Discord Activities guides and Tutorials (Chroma, built by discord_rag.ipynb)
 - get_time(timezone):          the current date and time
+- check_discord_status():      live status from discordstatus.com (bonus 3)
+- search_discord_images(query): screenshots and diagrams from the docs (bonus 1)
 
 Run `python agent.py` to draw the graph (graph.png) and run the sample questions (traces.md, traces.json).
 """
@@ -42,6 +44,13 @@ vectorstore = Chroma(
 )
 if vectorstore._collection.count() == 0:
     raise RuntimeError("chroma_db is empty: run discord_rag.ipynb first to build it.")
+
+# Bonus 1: image collections (built in the notebook's Bonus 1 section; empty if it wasn't run)
+image_store, caption_store = (
+    Chroma(collection_name=name, embedding_function=vectorstore.embeddings, persist_directory=DB_DIR,
+           collection_metadata={"hnsw:space": "cosine"})
+    for name in ("discord_images", "discord_image_captions")
+)
 
 
 def section_text(doc):
@@ -140,7 +149,40 @@ def check_discord_status() -> str:
     return "\n".join(lines)
 
 
-TOOLS = [search_discord_docs, get_time, check_discord_status]
+def search_images(query, k=3, method="caption"):
+    """Image search. method: 'caption' (default, best in the notebook evaluation: Hit@1 9/10),
+    'vision' (question vs image pixels) or 'hybrid' (both rankings fused with Reciprocal Rank Fusion)."""
+    def ranked(store):
+        if store._collection.count() == 0:
+            return []
+        return [(d.metadata["path"], s, d) for d, s in store.similarity_search_with_relevance_scores(query, k=10)]
+
+    if method == "caption":
+        return ranked(caption_store)[:k]
+    if method == "vision":
+        return ranked(image_store)[:k]
+    fused = {}
+    for results in (ranked(image_store), ranked(caption_store)):
+        for position, (path, _, doc) in enumerate(results):
+            fused.setdefault(path, [0.0, doc])
+            fused[path][0] += 1 / (60 + position + 1)
+    best = sorted(fused.items(), key=lambda item: -item[1][0])[:k]
+    return [(path, score, doc) for path, (score, doc) in best]
+
+
+@tool
+def search_discord_images(query: str) -> str:
+    """Find screenshots and diagrams from the Discord Activities guides and Tutorials (developer portal
+    settings pages, Discord dialogs and consent screens, flow diagrams). Use it when the user wants to SEE
+    something, or asks where something is in the UI. Write `query` as a short description of the picture."""
+    found = search_images(query)
+    if not found:
+        return "Image search is not available: run the Bonus 1 section of discord_rag.ipynb to index the images."
+    return "\n".join(f"Image: {path} | {doc.page_content} | page(s): {doc.metadata['sources']}"
+                     for path, _, doc in found)
+
+
+TOOLS = [search_discord_docs, get_time, check_discord_status, search_discord_images]
 
 # ---------------------------------------------------------------- LLM (with fallbacks for busy free-tier models)
 def make_llm(name):
@@ -159,6 +201,7 @@ Tools:
 - search_discord_docs: search the Discord Activities guides and developer Tutorials.
 - get_time: the current date and time.
 - check_discord_status: the LIVE status of Discord's services (outages, incidents, maintenance).
+- search_discord_images: screenshots and diagrams from the docs.
 
 Rules:
 1. For ANY question about Discord development, call search_discord_docs first. Answer ONLY from what it
@@ -166,10 +209,14 @@ Rules:
 2. If the search returns NO_RELEVANT_RESULTS, or the results don't contain the answer, say that the
    Activities and Tutorials docs you can search don't cover it. Do not guess.
 3. For anything that depends on today's date or the time, call get_time. Never guess the date.
-4. Greetings and questions about what you can do need no tool: answer directly.
-5. Search queries must make sense on their own: replace words like "that tutorial" or "it" with the
+4. If the user asks whether Discord is down or having problems right now, or something suddenly stopped
+   working, call check_discord_status. Combine it with search_discord_docs when the question also needs the docs.
+5. If the user wants to see a screenshot or diagram, or asks where something is in the UI, also call
+   search_discord_images and mention the most relevant image path.
+6. Search queries must make sense on their own: replace words like "that tutorial" or "it" with the
    specific name from the conversation (for example "Linked Roles tutorial .env variables").
-6. Keep answers clear and practical. Use code blocks for code and config files, and keep values and
+7. Greetings and questions about what you can do need no tool: answer directly.
+8. Keep answers clear and practical. Use code blocks for code and config files, and keep values and
    placeholders exactly as the docs show them."""
 
 
@@ -283,6 +330,7 @@ SAMPLE_QUESTIONS = [
     ("Bonus: live status", "status", "Is Discord having any problems right now?"),
     ("Bonus: status + docs", "status-docs", "My Activity suddenly stopped loading inside Discord. Is Discord having "
                                             "an outage right now, and if not, what should I check in my URL mappings?"),
+    ("Bonus: images", "images", "Show me where to configure URL mappings in the Discord developer portal."),
 ]
 
 

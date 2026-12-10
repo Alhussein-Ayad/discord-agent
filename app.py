@@ -5,6 +5,7 @@ Run from the project folder (chroma_db/ must exist; build it with discord_rag.ip
 """
 import json
 import uuid
+from pathlib import Path
 
 import streamlit as st
 
@@ -14,12 +15,15 @@ TOOL_LABELS = {
     "search_discord_docs": "📚 search_discord_docs",
     "get_time": "🕒 get_time",
     "check_discord_status": "🟢 check_discord_status",
+    "search_discord_images": "🖼️ search_discord_images",
 }
+IMAGES_ROOT = Path("data/discord-api-docs")
 EXAMPLES = [
     "My embedded app gets blocked by the Content Security Policy when it calls my backend API. How do I fix it?",
     "What are Linked Roles in Discord?",
     "What's today's date?",
     "Is Discord having any problems right now?",
+    "Show me where to configure URL mappings in the developer portal.",
 ]
 
 
@@ -43,6 +47,24 @@ def show_tool_calls(tool_calls):
             st.text(tc.get("result", "(no result)")[:4000])
 
 
+def show_images(tool_calls):
+    """Display the pictures returned by search_discord_images (lines like 'Image: /images/x.png | caption | ...')."""
+    found = []
+    for tc in tool_calls:
+        if tc["tool"] != "search_discord_images":
+            continue
+        for line in tc.get("result", "").splitlines():
+            if line.startswith("Image: "):
+                path, caption = (line[len("Image: "):].split(" | ") + [""])[:2]
+                file = IMAGES_ROOT / path.strip().lstrip("/")
+                if file.exists() and file.suffix != ".svg":
+                    found.append((str(file), caption.split(": ")[-1]))
+    if found:
+        columns = st.columns(len(found))
+        for column, (file, caption) in zip(columns, found):
+            column.image(file, caption=caption)
+
+
 if "thread_id" not in st.session_state:
     new_conversation()
 
@@ -54,7 +76,8 @@ with st.sidebar:
         "**Tools**\n"
         "- 📚 `search_discord_docs`: RAG over the docs (Chroma + nomic-embed)\n"
         "- 🕒 `get_time`: current date and time\n"
-        "- 🟢 `check_discord_status`: live status from discordstatus.com"
+        "- 🟢 `check_discord_status`: live status from discordstatus.com\n"
+        "- 🖼️ `search_discord_images`: screenshots and diagrams from the docs"
     )
     if st.button("🗑️ New conversation", width="stretch"):
         new_conversation()
@@ -76,6 +99,8 @@ for message in st.session_state.history:
         if message["role"] == "assistant":
             show_tool_calls(message["tool_calls"])
         st.markdown(message["content"])
+        if message["role"] == "assistant":
+            show_images(message["tool_calls"])
 
 prompt = st.chat_input("Ask a question...") or st.session_state.pop("pending", None)
 
@@ -95,6 +120,7 @@ if prompt:
         else:
             show_tool_calls(trace["tool_calls"])
             st.markdown(trace["answer"])
+            show_images(trace["tool_calls"])
             st.session_state.history.append(
                 {"role": "assistant", "content": trace["answer"], "tool_calls": trace["tool_calls"]}
             )
