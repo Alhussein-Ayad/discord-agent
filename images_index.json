@@ -1,0 +1,290 @@
+[
+  {
+    "path": "/images/activities/tutorial-hero.png",
+    "alt": "Building Your First Activity Tutorial",
+    "source": "activities/building-an-activity.mdx",
+    "title": "Building Your First Activity in Discord"
+  },
+  {
+    "path": "/images/activities/oauth2-redirect.png",
+    "alt": "Redirect URI in Activity Settings",
+    "source": "activities/building-an-activity.mdx",
+    "title": "Building Your First Activity in Discord"
+  },
+  {
+    "path": "/images/activities/url-mapping-tutorial.png",
+    "alt": "Configuring your URL Mapping",
+    "source": "activities/building-an-activity.mdx",
+    "title": "Building Your First Activity in Discord"
+  },
+  {
+    "path": "/images/activities/enable-activities.png",
+    "alt": "Enabling Activities in Settings",
+    "source": "activities/building-an-activity.mdx",
+    "title": "Building Your First Activity in Discord"
+  },
+  {
+    "path": "/images/activities/start-activity.png",
+    "alt": "Running your activity",
+    "source": "activities/building-an-activity.mdx",
+    "title": "Building Your First Activity in Discord"
+  },
+  {
+    "path": "/images/activities/oauth-flow-diagram.svg",
+    "alt": "Flow diagram for Oauth2",
+    "source": "activities/building-an-activity.mdx",
+    "title": "Building Your First Activity in Discord"
+  },
+  {
+    "path": "/images/activities/tutorial-auth.png",
+    "alt": "Prompt to authorize Activity",
+    "source": "activities/building-an-activity.mdx",
+    "title": "Building Your First Activity in Discord"
+  },
+  {
+    "path": "/images/activities/tutorial-channel-name.png",
+    "alt": "Discord Activities",
+    "source": "activities/building-an-activity.mdx",
+    "title": "Building Your First Activity in Discord"
+  },
+  {
+    "path": "/images/activities/tutorial-hero.png",
+    "alt": "Discord Activities",
+    "source": "activities/building-an-activity.mdx",
+    "title": "Building Your First Activity in Discord"
+  },
+  {
+    "path": "/images/activities/bobble-bash.png",
+    "alt": "Speech bubbles in Bobble League",
+    "source": "activities/design-patterns.mdx",
+    "title": "Activity Design Patterns"
+  },
+  {
+    "path": "/images/activities/bobble-league.png",
+    "alt": "Bobble League",
+    "source": "activities/design-patterns.mdx",
+    "title": "Activity Design Patterns"
+  },
+  {
+    "path": "/images/activities/eights.png",
+    "alt": "Support drop-in, drop-out behavior in your Activity",
+    "source": "activities/design-patterns.mdx",
+    "title": "Activity Design Patterns"
+  },
+  {
+    "path": "/images/activities/chess-victory.png",
+    "alt": "Shared Moment from Chess in the Park",
+    "source": "activities/design-patterns.mdx",
+    "title": "Activity Design Patterns"
+  },
+  {
+    "path": "/images/activities/custom-link-embed.png",
+    "alt": "custom-link-embed",
+    "source": "activities/development-guides/growth-and-referrals.mdx",
+    "title": "Growth and Referrals"
+  },
+  {
+    "path": "/images/activities/default_orientation_lock_state.png",
+    "alt": "default-orientation-lock-state",
+    "source": "activities/development-guides/layout.mdx",
+    "title": "Layout"
+  },
+  {
+    "path": "/images/activities/url-mapping-tutorial.png",
+    "alt": "Configuring your URL Mapping",
+    "source": "activities/development-guides/local-development.mdx",
+    "title": "Local Development"
+  },
+  {
+    "path": "/images/activities/application-test-mode-prod.gif",
+    "alt": "application-test-mode-prod",
+    "source": "activities/development-guides/local-development.mdx",
+    "title": "Local Development"
+  },
+  {
+    "path": "/images/activities/url-mapping-tutorial.png",
+    "alt": "Configuring your URL Mapping",
+    "source": "activities/development-guides/local-development.mdx",
+    "title": "Local Development"
+  },
+  {
+    "path": "/images/activities/url-mapping-do.png",
+    "alt": "url-mapping-do.png",
+    "source": "activities/development-guides/local-development.mdx",
+    "title": "Local Development"
+  },
+  {
+    "path": "/images/activities/url-mapping-dont.png",
+    "alt": "url-mapping-dont.png",
+    "source": "activities/development-guides/local-development.mdx",
+    "title": "Local Development"
+  },
+  {
+    "path": "/images/activities/debug-logs-filtering.gif",
+    "alt": "debug-logs-filtering",
+    "source": "activities/development-guides/local-development.mdx",
+    "title": "Local Development"
+  },
+  {
+    "path": "/images/activities/supported-platforms.png",
+    "alt": "supported-platforms",
+    "source": "activities/development-guides/mobile.mdx",
+    "title": "Mobile"
+  },
+  {
+    "path": "/images/activities/join-application.png",
+    "alt": "join-application",
+    "source": "activities/development-guides/multiplayer-experience.mdx",
+    "title": "Multiplayer Experience"
+  },
+  {
+    "path": "/images/activities/activity-instance-validation.jpg",
+    "alt": "activity-instance-validation",
+    "source": "activities/development-guides/multiplayer-experience.mdx",
+    "title": "Multiplayer Experience"
+  },
+  {
+    "path": "/images/activities/external-link-modal.png",
+    "alt": "external-link-modal",
+    "source": "activities/development-guides/user-actions.mdx",
+    "title": "User Actions"
+  },
+  {
+    "path": "/images/activities/invite-dialog.png",
+    "alt": "Invite Dialog UI",
+    "source": "activities/development-guides/user-actions.mdx",
+    "title": "User Actions"
+  },
+  {
+    "path": "/images/activities/share-moment-dialog-example.png",
+    "alt": "Example of the sharing dialog",
+    "source": "activities/development-guides/user-actions.mdx",
+    "title": "User Actions"
+  },
+  {
+    "path": "/images/activities/encourage-hardware-acceleration-modal.png",
+    "alt": "encourage-hardware-acceleration-modal",
+    "source": "activities/development-guides/user-actions.mdx",
+    "title": "User Actions"
+  },
+  {
+    "path": "/images/activities/embedded-app-flow-diagram.svg",
+    "alt": "Diagram of how Activities communicate with Discord",
+    "source": "activities/how-activities-work.mdx",
+    "title": "How Activities Work"
+  },
+  {
+    "path": "/images/activities/activities-hero.png",
+    "alt": "Building Discord Activities",
+    "source": "activities/overview.mdx",
+    "title": "Activities Overview"
+  },
+  {
+    "path": "/images/tutorials/linked-roles-glitch.png",
+    "alt": "Glitch Remix",
+    "source": "tutorials/configuring-app-metadata-for-linked-roles.mdx",
+    "title": "Configuring App Metadata for Linked Roles"
+  },
+  {
+    "path": "/images/tutorials/linked-roles-oauth-config.png",
+    "alt": "Configure OAuth2",
+    "source": "tutorials/configuring-app-metadata-for-linked-roles.mdx",
+    "title": "Configuring App Metadata for Linked Roles"
+  },
+  {
+    "path": "/images/tutorials/linked-roles-glitch-shared-url.png",
+    "alt": "Glitch Share",
+    "source": "tutorials/configuring-app-metadata-for-linked-roles.mdx",
+    "title": "Configuring App Metadata for Linked Roles"
+  },
+  {
+    "path": "/images/tutorials/linked-roles-verify-endpoint.png",
+    "alt": "Verify endpoint",
+    "source": "tutorials/configuring-app-metadata-for-linked-roles.mdx",
+    "title": "Configuring App Metadata for Linked Roles"
+  },
+  {
+    "path": "/images/tutorials/linked-roles-register.png",
+    "alt": "Register Metadata Schema",
+    "source": "tutorials/configuring-app-metadata-for-linked-roles.mdx",
+    "title": "Configuring App Metadata for Linked Roles"
+  },
+  {
+    "path": "/images/tutorials/linked-roles-verification-setup.png",
+    "alt": "Verification Setup",
+    "source": "tutorials/configuring-app-metadata-for-linked-roles.mdx",
+    "title": "Configuring App Metadata for Linked Roles"
+  },
+  {
+    "path": "/images/tutorials/linked-roles-connect-account.png",
+    "alt": "Connect accounts",
+    "source": "tutorials/configuring-app-metadata-for-linked-roles.mdx",
+    "title": "Configuring App Metadata for Linked Roles"
+  },
+  {
+    "path": "/images/tutorials/linked-roles-consent-dialog.png",
+    "alt": "Consent Dialog",
+    "source": "tutorials/configuring-app-metadata-for-linked-roles.mdx",
+    "title": "Configuring App Metadata for Linked Roles"
+  },
+  {
+    "path": "/images/tutorials/linked-roles-connected.png",
+    "alt": "Connected",
+    "source": "tutorials/configuring-app-metadata-for-linked-roles.mdx",
+    "title": "Configuring App Metadata for Linked Roles"
+  },
+  {
+    "path": "/images/tutorials/user-install-settings.png",
+    "alt": "Installation settings in App Settings",
+    "source": "tutorials/developing-a-user-installable-app.mdx",
+    "title": "Developing A User-Installable App"
+  },
+  {
+    "path": "/images/tutorials/user-install-game-message.png",
+    "alt": "Sample game command response",
+    "source": "tutorials/developing-a-user-installable-app.mdx",
+    "title": "Developing A User-Installable App"
+  },
+  {
+    "path": "/images/tutorials/cloudflare-general-overview.png",
+    "alt": "IDs found in app settings",
+    "source": "tutorials/hosting-on-cloudflare-workers.mdx",
+    "title": "Hosting a Reddit API Discord app on Cloudflare Workers"
+  },
+  {
+    "path": "/images/tutorials/cloudflare-url-generator.png",
+    "alt": "Configuring bot permissions in app settings",
+    "source": "tutorials/hosting-on-cloudflare-workers.mdx",
+    "title": "Hosting a Reddit API Discord app on Cloudflare Workers"
+  },
+  {
+    "path": "/images/tutorials/cloudflare-ngrok.png",
+    "alt": "ngrok forwarding address",
+    "source": "tutorials/hosting-on-cloudflare-workers.mdx",
+    "title": "Hosting a Reddit API Discord app on Cloudflare Workers"
+  },
+  {
+    "path": "/images/tutorials/cloudflare-interactions-endpoint.png",
+    "alt": "Interactions Endpoint URL",
+    "source": "tutorials/hosting-on-cloudflare-workers.mdx",
+    "title": "Hosting a Reddit API Discord app on Cloudflare Workers"
+  },
+  {
+    "path": "/images/community-invite-role.webp",
+    "alt": "Example of an invite granting a Player role",
+    "source": "tutorials/using-community-invites.mdx",
+    "title": "Using Community Invites"
+  },
+  {
+    "path": "/images/community-invite-target.webp",
+    "alt": "Example of an invite granting a Supporter role",
+    "source": "tutorials/using-community-invites.mdx",
+    "title": "Using Community Invites"
+  },
+  {
+    "path": "/images/community-invite-target-no.webp",
+    "alt": "Example of an invite that can't be accepted",
+    "source": "tutorials/using-community-invites.mdx",
+    "title": "Using Community Invites"
+  }
+]

@@ -1,0 +1,10 @@
+langgraph
+langchain-core
+langchain-nomic
+langchain-google-genai
+langchain-chroma
+chromadb
+python-dotenv
+numpy
+tzdata
+ipykernel
