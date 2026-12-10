@@ -8,6 +8,7 @@ Run `python agent.py` to draw the graph (graph.png) and run the sample questions
 import json
 import sys
 import time
+import urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -79,7 +80,8 @@ def search_discord_docs(query: str) -> str:
     building an Activity, networking and the Discord proxy, URL mappings, CSP, local development,
     multiplayer, layout, mobile, user actions, growth) and the developer Tutorials (Linked Roles,
     user-installable apps, hosting on Cloudflare Workers, community invites).
-    Use it for ANY question about building on Discord. Write `query` as a short search phrase."""
+    Use it for ANY question about building on Discord. Write `query` as a short search phrase, and
+    include the tutorial or topic name from the conversation (e.g. 'Linked Roles .env variables')."""
     return retrieve(query)
 
 
@@ -94,7 +96,51 @@ def get_time(timezone: str = "UTC") -> str:
     return now.strftime(f"%A %d %B %Y, %H:%M:%S ({timezone})")
 
 
-TOOLS = [search_discord_docs, get_time]
+STATUS_URL = "https://discordstatus.com/api/v2/summary.json"
+
+
+@tool
+def check_discord_status() -> str:
+    """Check the LIVE status of Discord's services (API, Gateway, voice, media, ...) on discordstatus.com,
+    including active incidents and scheduled maintenance. Use it when the user asks whether Discord is
+    down, slow or having an outage, or when something suddenly stops working (bot can't connect, API
+    errors, Activity won't load) and the cause might be on Discord's side."""
+    try:
+        request = urllib.request.Request(STATUS_URL, headers={"User-Agent": "discord-docs-agent"})
+        with urllib.request.urlopen(request, timeout=10) as response:
+            data = json.load(response)
+    except Exception as e:
+        return f"Could not reach discordstatus.com ({str(e)[:80]}). The live status is unknown."
+
+    status = data.get("status", {})
+    lines = [f"Overall: {status.get('description', 'unknown')} (indicator: {status.get('indicator', 'unknown')})",
+             f"Status page last updated: {data.get('page', {}).get('updated_at', 'unknown')}"]
+
+    components = data.get("components", [])
+    problems = [c for c in components if c.get("status") != "operational"]
+    if problems:
+        lines.append("Components with problems:")
+        lines += [f"- {c['name']}: {c['status'].replace('_', ' ')}" for c in problems]
+    else:
+        lines.append(f"All {len(components)} components are operational.")
+
+    incidents = data.get("incidents", [])
+    if incidents:
+        lines.append("Active incidents:")
+        for i in incidents:
+            latest = (i.get("incident_updates") or [{}])[0].get("body", "")
+            lines.append(f"- {i['name']} (status: {i.get('status')}, impact: {i.get('impact')}): {latest[:200]} {i.get('shortlink', '')}")
+    else:
+        lines.append("No active incidents.")
+
+    maintenances = [m for m in data.get("scheduled_maintenances", []) if m.get("status") != "completed"]
+    for m in maintenances:
+        lines.append(f"Scheduled maintenance: {m['name']} ({m.get('status')}), "
+                     f"{m.get('scheduled_for')} to {m.get('scheduled_until')}")
+    return "\n".join(lines)
+
+
+TOOLS = [search_discord_docs, get_time, check_discord_status]
 
 # ---------------------------------------------------------------- LLM (with fallbacks for busy free-tier models)
 def make_llm(name):
@@ -112,6 +158,7 @@ official Discord developer tutorials.
 Tools:
 - search_discord_docs: search the Discord Activities guides and developer Tutorials.
 - get_time: the current date and time.
+- check_discord_status: the LIVE status of Discord's services (outages, incidents, maintenance).
 
 Rules:
 1. For ANY question about Discord development, call search_discord_docs first. Answer ONLY from what it
@@ -120,7 +167,10 @@ Rules:
    Activities and Tutorials docs you can search don't cover it. Do not guess.
 3. For anything that depends on today's date or the time, call get_time. Never guess the date.
 4. Greetings and questions about what you can do need no tool: answer directly.
-5. Keep answers clear and practical. Use code blocks for code and config files."""
+5. Search queries must make sense on their own: replace words like "that tutorial" or "it" with the
+   specific name from the conversation (for example "Linked Roles tutorial .env variables").
+6. Keep answers clear and practical. Use code blocks for code and config files, and keep values and
+   placeholders exactly as the docs show them."""
 
 
 # ---------------------------------------------------------------- graph
@@ -230,6 +280,9 @@ SAMPLE_QUESTIONS = [
     ("Both tools (turn 1)", "linked-roles", "What are Linked Roles in Discord?"),
     ("Both tools (turn 2)", "linked-roles", "Give me the .env variables needed for that tutorial, with a comment header containing today's date."),
     ("No tool", "hello", "Hi, what can you help me with?"),
+    ("Bonus: live status", "status", "Is Discord having any problems right now?"),
+    ("Bonus: status + docs", "status-docs", "My Activity suddenly stopped loading inside Discord. Is Discord having "
+                                            "an outage right now, and if not, what should I check in my URL mappings?"),
 ]
 
 

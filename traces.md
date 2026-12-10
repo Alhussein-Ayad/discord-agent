@@ -144,3 +144,39 @@ I can help you with building Discord Activities using the Embedded App SDK and f
 Whenever you have questions about developing for Discord, I'll search the official documentation and give you practical answers with code and configuration examples based strictly on those guides!
 
 ---
+
+## Bonus: live status: Is Discord having any problems right now?
+
+Thread: `status`
+
+| # | Tool | Arguments |
+|---|---|---|
+| 1 | `check_discord_status` | `{}` |
+
+**Final answer:**
+
+Discord's systems are currently all operational with no active incidents reported.
+
+---
+
+## Bonus: status + docs: My Activity suddenly stopped loading inside Discord. Is Discord having an outage right now, and if not, what should I check in my URL mappings?
+
+Thread: `status-docs`
+
+| # | Tool | Arguments |
+|---|---|---|
+| 1 | `check_discord_status` | `{}` |
+| 2 | `search_discord_docs` | `{"query": "URL mappings"}` |
+
+**Final answer:**
+
+According to Discord's status page, all systems are currently operational with no active incidents or outages.
+
+If your Activity has suddenly stopped loading, you should review your URL mappings in your application's settings under **Activities -> URL Mappings**. Based on the official documentation (`activities/development-guides/local-development.mdx` and `activities/building-an-activity.mdx`), check the following rules:
+
+1. **Protocol Omission in Targets:** Ensure your URL targets do **not** include a protocol (like `https://` or `http://`). For example, omit `https://` and use just `your-url.com` or your tunnel URL (e.g., `funky-jogging-bunny.trycloudflare.com`).
+2. **Directory Targets Only:** Targets must point to a directory. Setting a target to a specific file (e.g., `example.com/index.html`) is unsupported and can cause unexpected behavior.
+3. **Prefix Ordering (Globbing):** If you have multiple prefix URLs that share an initial path, the **shortest** prefix path must be placed **last**. For example, if you have both `/foo` and `/foo/bar`, place `/foo/bar` before `/foo` so that requests are matched correctly.
+4. **Base Application Mapping:** For your main application serving endpoint, ensure you have a mapping pointing to your public URL (such as your local tunnel) with the prefix set to `/`.
+
+---
